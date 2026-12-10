@@ -108,6 +108,16 @@ body::before {
   animation: pop 420ms cubic-bezier(0.22, 1.4, 0.4, 1);
 }
 
+.number.is-empty {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #3d3a46;
+  -webkit-text-fill-color: #3d3a46;
+  filter: none;
+  font-size: clamp(64px, 15vh, 104px);
+}
+
 @keyframes pop {
   0% {
     transform: scale(0.9);
@@ -250,6 +260,20 @@ body::before {
   cursor: default;
 }
 
+.login-link {
+  display: block;
+  text-align: center;
+  font-size: clamp(12px, 1.8vh, 14px);
+  font-weight: 600;
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login-link[hidden] {
+  display: none;
+}
+
 .hint {
   margin: 0;
   text-align: center;
@@ -264,5 +288,10 @@ body::before {
 
   .hint {
     display: none;
+  }
+
+  .status {
+    min-height: 16px;
+    font-size: 12.5px;
   }
 }

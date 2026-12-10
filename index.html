@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Freebuff Streak</title>
-    <meta name="description" content="La tua streak giornaliera di Freebuff. Funziona offline." />
+    <meta name="description" content="La tua streak giornaliera di Freebuff, letta dal tuo account. Funziona offline." />
     <meta name="theme-color" content="#08080d" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -35,7 +35,7 @@
 
       <section class="hero" aria-live="polite">
         <div class="counter">
-          <span class="number" id="streak">0</span>
+          <span class="number" id="streak">–</span>
           <span class="unit">giorni di streak</span>
         </div>
         <p class="status" id="status" hidden></p>
@@ -53,9 +53,13 @@
         </div>
       </section>
 
-      <button class="cta" id="checkin" type="button">Fatto oggi</button>
+      <button class="cta" id="action" type="button">Collega Freebuff</button>
 
-      <p class="hint">Funziona offline. I dati restano sul telefono.</p>
+      <a class="login-link" id="login-link" href="#" target="_blank" rel="noopener" hidden>
+        Apri la pagina di accesso
+      </a>
+
+      <p class="hint">Legge la streak dal tuo account Freebuff. I dati restano sul telefono.</p>
     </main>
 
     <script type="module" src="./app.js"></script>
