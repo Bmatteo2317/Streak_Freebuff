@@ -1,4 +1,4 @@
-const CACHE = 'freebuff-streak-v1';
+const CACHE = 'freebuff-streak-v4';
 
 const ASSETS = [
   './',
@@ -37,19 +37,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
+  // I dati della streak vanno sempre in rete: mai servire una risposta vecchia.
+  if (url.pathname.startsWith('/api/')) return;
 
-      return fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html'));
-    }),
+  // Rete prima: una versione nuova arriva subito. Offline: uso la copia salvata.
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(async () => {
+        const hit = await caches.match(request, { ignoreSearch: true });
+        if (hit) return hit;
+        if (request.mode === 'navigate') {
+          const page = await caches.match('./index.html');
+          if (page) return page;
+        }
+        return Response.error();
+      }),
   );
 });
