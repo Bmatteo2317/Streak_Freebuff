@@ -1,0 +1,20 @@
+CARICARE QUESTA CARTELLA SU VERCEL
+==================================
+
+Metodo 1 - trascinamento (il piu veloce)
+1. Vai su https://vercel.com/new
+2. Trascina questa cartella intera nella pagina, oppure scegli "Deploy" e carica il file zip.
+3. Lascia vuoto "Framework Preset" (o scegli "Other").
+4. Premi Deploy. Il sito e online in pochi secondi su un indirizzo https://.
+
+Metodo 2 - da terminale
+1. Apri il terminale dentro questa cartella.
+2. Scrivi: npx vercel --prod
+3. Rispondi alle domande (invio per accettare i valori proposti).
+
+Note
+- index.html deve stare nella radice della cartella. Non spostarlo.
+- Non serve nessuna build: sono file statici.
+- Dopo il deploy, apri l'indirizzo https:// su Chrome Android e usa
+  "Aggiungi a schermata Home".
+- Questo file di testo si puo cancellare prima del deploy.
